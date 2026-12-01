@@ -19,18 +19,20 @@ async function authenticateUser() {
         setIsLoggedIn(false);
         setIsLoading(false);
         setUser(null);
-        return;
+        return null;
     }
     try {
        const response = await verify(storedToken)
        setIsLoggedIn(true);
        setUser(response.data);
-       setIsLoading(false)
+       setIsLoading(false);
+       return response.data;
     } catch (error) {
         localStorage.removeItem("authToken")
         setIsLoggedIn(false);
         setUser(null);
-        setIsLoading(false)
+        setIsLoading(false);
+        return null;
     }
 }
 
