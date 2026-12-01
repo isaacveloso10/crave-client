@@ -9,6 +9,8 @@ import SignupPage from "./pages/SignupPage";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import StaffRoute from "./components/StaffRoute";
+import ProtectedRoute from "./components/ProtectedRoute";
+import BookingConfirmationPage from "./pages/BookingConfirmationPage";
 
 
 function App() {
@@ -26,9 +28,15 @@ function App() {
         </StaffRoute>
     }
 />
+<Route path="/reservations/:id/confirmation" element={
+    <ProtectedRoute>
+      <BookingConfirmationPage />
+    </ProtectedRoute>
+  } />
   <Route path="/login" element={<LoginPage />} />
   <Route path="/signup" element={<SignupPage />} />
   <Route path="*" element={<NotFoundPage />} />
+  
 </Routes>
     <Footer />
 </>

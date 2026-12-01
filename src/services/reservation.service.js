@@ -12,5 +12,13 @@ function createReservation(requestBody, token) {
     });
 }
 
-export { getAvailability, createReservation };
+function getReservation(id, token) {
+    return api.get(`/reservations/${id}`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+}
+
+export { getAvailability, createReservation, getReservation };
 

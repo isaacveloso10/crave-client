@@ -46,6 +46,31 @@ function BookTablePage() {
     setErrorMessage("");
   }
 
+  async function handleCreateReservation() {
+    if (!isLoggedIn) {
+      navigate("/login");
+      return;
+    }
+    setIsSubmitting(true);
+    setErrorMessage("");
+    const token = localStorage.getItem("authToken");
+    const requestBody = {
+      date: date,
+      time: time,
+      guests: guests,
+    };
+    try {
+      const response = await createReservation(requestBody, token);
+      navigate(`/reservations/${response.data._id}/confirmation`);
+    } catch (error) {
+      setErrorMessage(
+        error.response?.data?.message || "Failed to create reservation",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <form onSubmit={handleCheckAvailability}>
       <h1>Book a table</h1>
@@ -85,8 +110,17 @@ function BookTablePage() {
       ))}
       {time && <p>Selected time: {time}</p>}
       {hasSearched && availableTimes.length === 0 && (
-    <p>No available times. Please try another date.</p>
-)}
+        <p>No available times. Please try another date.</p>
+      )}
+      {time && (
+        <button
+          type="button"
+          onClick={handleCreateReservation}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Confirming..." : "Confirm Reservation"}
+        </button>
+      )}
     </form>
   );
 }
