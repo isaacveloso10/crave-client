@@ -20,5 +20,13 @@ function getReservation(id, token) {
     });
 }
 
-export { getAvailability, createReservation, getReservation };
+function getMyReservations(token) {
+     return api.get("/reservations/mine", {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+}
+
+export { getAvailability, createReservation, getReservation, getMyReservations };
 

@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import StaffRoute from "./components/StaffRoute";
 import ProtectedRoute from "./components/ProtectedRoute";
 import BookingConfirmationPage from "./pages/BookingConfirmationPage";
+import MyReservationsPage from "./pages/MyReservationsPage";
 
 
 function App() {
@@ -31,6 +32,11 @@ function App() {
 <Route path="/reservations/:id/confirmation" element={
     <ProtectedRoute>
       <BookingConfirmationPage />
+    </ProtectedRoute>
+  } />
+  <Route path="/my-reservations" element={
+    <ProtectedRoute>
+      <MyReservationsPage />
     </ProtectedRoute>
   } />
   <Route path="/login" element={<LoginPage />} />
