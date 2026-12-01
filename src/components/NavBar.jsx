@@ -1,12 +1,38 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../context/auth.context";
 
 function NavBar() {
-    return <nav>
-        <Link to="/">Table Now</Link>
+  const { isLoggedIn, user, logOutUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logOutUser();
+    navigate("/");
+  }
+
+  return (
+    <nav>
+      <Link to="/">Table Now</Link>
+
+      {(!isLoggedIn || user.role === "customer") && (
         <Link to="/book-table">Book a Table</Link>
-        <Link to="/login">Login</Link>
-        <Link to="/signup">Sign Up</Link>
+      )}
+
+      {!isLoggedIn && (
+        <>
+          <Link to="/login">Login</Link>
+          <Link to="/signup">Sign Up</Link>
+        </>
+      )}
+
+      {isLoggedIn && user.role === "staff" && (
+        <Link to="/dashboard">Dashboard</Link>
+      )}
+
+      {isLoggedIn && <button onClick={handleLogout}>Logout</button>}
     </nav>
+  );
 }
 
 export default NavBar;
