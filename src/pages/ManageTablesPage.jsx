@@ -55,32 +55,78 @@ function ManageTablesPage() {
   return <p>{errorMessage}</p>;
 }
 
-  if (tables.length === 0) {
-    return <p>No tables found</p>;
-  }
-
   return (
-    <div>
-      <h1>Manage Tables</h1>
-      {errorMessage && <p>{errorMessage}</p>}
-      <Link to="/dashboard/tables/add">Add Table</Link>
-      {tables.map((table) => (
-        <div key={table._id}>
-          <p>Table number: {table.number} </p>
-          <p>Capacity: {table.capacity} </p>
-          <p>Status: {table.active ? "Active" : "Inactive"}</p>
-          <Link to={`/dashboard/tables/${table._id}/edit`}>Edit Table</Link>
-          <button
-            type="button"
-            onClick={() => handleDeleteTable(table._id)}
-            disabled={deletingId !== null}
-          >
-            {deletingId === table._id ? "Deleting..." : "Delete Table"}{" "}
-          </button>
-        </div>
-      ))}
+  <main className="dashboard-page">
+
+    <div className="dashboard-header">
+      <h1>Manage Tables.</h1>
+
+      <Link to="/dashboard/tables/add" className="booking-button">
+        + Add Table
+      </Link>
     </div>
-  );
+
+    {errorMessage && (
+      <p className="form-error">{errorMessage}</p>
+    )}
+
+    {tables.length === 0 ? (
+      <p className="form-message">No tables found.</p>
+    ) : (
+      <div className="tables-wrapper">
+        <table className="management-table">
+
+          <thead>
+            <tr>
+              <th>Table number</th>
+              <th>Capacity</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {tables.map((table) => (
+              <tr key={table._id}>
+
+                <td className="table-number">{table.number}</td>
+
+                <td>{table.capacity} guests</td>
+
+                <td>
+                  <span className={`table-status ${table.active ? "active" : "inactive"}`}>
+                    {table.active ? "Active" : "Inactive"}
+                  </span>
+                </td>
+
+                <td>
+                  <div className="table-actions">
+
+                    <Link to={`/dashboard/tables/${table._id}/edit`}>
+                      Edit
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteTable(table._id)}
+                      disabled={deletingId !== null}
+                    >
+                      {deletingId === table._id ? "Deleting..." : "Delete"}
+                    </button>
+
+                  </div>
+                </td>
+
+              </tr>
+            ))}
+          </tbody>
+
+        </table>
+      </div>
+    )}
+
+  </main>
+);
 }
 
 export default ManageTablesPage;

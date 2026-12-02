@@ -34,47 +34,76 @@ function AddTablePage() {
     setIsSubmitting(false);
 }
   }
-  return (
-    <div>
-      <h1>Add Table</h1>
+return (
+  <main className="form-page">
+    <div className="form-container">
+
+      <h1>Add Table.</h1>
+
       <form onSubmit={handleSubmit}>
-        <label>Number</label>
-        <input
-          type="number"
-          value={number}
-          onChange={(e) => {
-            setNumber(Number(e.target.value));
-          }}
-          min={1}
-          required
+
+        <div className="form-group">
+          <label htmlFor="number">Table number</label>
+          <input
+            id="number"
+            type="number"
+            value={number}
+            onChange={(e) => setNumber(Number(e.target.value))}
+            min={1}
+            placeholder="Enter table number"
+            required
+            disabled={isSubmitting}
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="capacity">Capacity</label>
+          <input
+            id="capacity"
+            type="number"
+            value={capacity}
+            onChange={(e) => setCapacity(Number(e.target.value))}
+            min={1}
+            placeholder="Enter number of guests"
+            required
+            disabled={isSubmitting}
+          />
+        </div>
+
+        <div className="checkbox-group">
+          <input
+            id="active"
+            type="checkbox"
+            checked={active}
+            onChange={(e) => setActive(e.target.checked)}
+            disabled={isSubmitting}
+          />
+          <label htmlFor="active">Active table</label>
+        </div>
+
+        {errorMessage && (
+          <p className="form-error">{errorMessage}</p>
+        )}
+
+        <button
+          className="form-button"
+          type="submit"
           disabled={isSubmitting}
-        />
-        <label>Capacity</label>
-        <input
-          type="number"
-          value={capacity}
-          onChange={(e) => {
-            setCapacity(Number(e.target.value));
-          }}
-          min={1}
-          required
-          disabled={isSubmitting}
-        />
-        <label>Active</label>
-        <input
-          type="checkbox"
-          checked={active}
-          onChange={(e) => setActive(e.target.checked)}
-          disabled={isSubmitting}
-        />
-        <button type="submit" disabled={isSubmitting}>
+        >
           {isSubmitting ? "Adding table..." : "Add Table"}
         </button>
-        {errorMessage && <p>{errorMessage}</p>}
-        <Link to="/dashboard/tables">Back to Manage Tables</Link>
+
       </form>
+
+      <p className="form-footer">
+        <Link to="/dashboard/tables">
+          ← Back to Manage Tables
+        </Link>
+      </p>
+
     </div>
-  );
+  </main>
+);
 }
 
 export default AddTablePage;

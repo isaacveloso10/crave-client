@@ -524,3 +524,99 @@
   text-decoration: underline;
   margin-top: 5px;
 }
+
+/* ==================== TABLE MANAGEMENT ==================== */
+
+.tables-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.management-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.management-table th {
+  background-color: var(--burgundy);
+  color: var(--cream);
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 18px 20px;
+}
+
+.management-table td {
+  padding: 20px;
+  border-bottom: 1px solid var(--burgundy);
+  font-size: 14px;
+}
+
+.management-table .table-number {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.table-status {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.table-status.active {
+  color: #356B43;
+}
+
+.table-status.inactive {
+  color: #777777;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.table-actions a,
+.table-actions button {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: var(--burgundy);
+}
+
+.table-actions button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.table-actions a:hover,
+.table-actions button:hover:not(:disabled) {
+  opacity: 0.6;
+}
+
+/* ==================== TABLE FORMS ==================== */
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.checkbox-group input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--burgundy);
+  cursor: pointer;
+  margin: 0;
+}
+
+.checkbox-group label {
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
