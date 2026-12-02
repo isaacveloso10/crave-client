@@ -14,6 +14,7 @@ import BookingConfirmationPage from "./pages/BookingConfirmationPage";
 import MyReservationsPage from "./pages/MyReservationsPage";
 import ReservationDetailsPage from "./pages/ReservationDetailsPage";
 import EditReservationPage from "./pages/EditReservationPage";
+import ManageTablesPage from "./pages/ManageTablesPage";
 
 function App() {
   return (
@@ -60,6 +61,14 @@ function App() {
             <ProtectedRoute>
               <EditReservationPage />
             </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard/tables"
+          element={
+            <StaffRoute>
+              <ManageTablesPage />
+            </StaffRoute>
           }
         />
         <Route path="/login" element={<LoginPage />} />

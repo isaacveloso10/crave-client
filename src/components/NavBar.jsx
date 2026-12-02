@@ -30,6 +30,10 @@ function NavBar() {
         <Link to="/dashboard">Dashboard</Link>
       )}
 
+      {isLoggedIn && user.role === "staff" && (
+        <Link to="/dashboard/tables">Manage Tables</Link>
+      )}
+
       {isLoggedIn && user.role === "customer" && (
     <Link to="/my-reservations">My Reservations</Link>
 )}
