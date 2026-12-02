@@ -220,3 +220,55 @@
   font-size: 13px;
   color: #B42318;
 }
+
+/* ==================== BOOK A TABLE ==================== */
+
+.booking-container {
+  max-width: 500px;
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.availability-section {
+  margin-top: 30px;
+}
+
+.availability-section h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.time-slot {
+  padding: 14px 10px;
+  background-color: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.time-slot:hover:not(:disabled),
+.time-slot.selected {
+  background-color: var(--burgundy);
+  color: var(--cream);
+}
+
+.selected-time,
+.form-message {
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.confirm-button {
+  margin-top: 20px;
+}

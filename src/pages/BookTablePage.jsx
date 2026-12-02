@@ -72,57 +72,107 @@ function BookTablePage() {
   }
 
   return (
-    <form onSubmit={handleCheckAvailability}>
-      <h1>Book a table</h1>
-      <label>Date</label>
-      <input
-        type="date"
-        value={date}
-        onChange={(e) => {
-          setDate(e.target.value);
-          resetAvailability();
-        }}
-        required
-        disabled={isLoading || isSubmitting}
-      />
-      <label>Number of guests</label>
-      <input
-        type="number"
-        value={guests}
-        onChange={(e) => {
-          setGuests(Number(e.target.value));
-          resetAvailability();
-        }}
-        min={1}
-        max={8}
-        required
-        disabled={isLoading || isSubmitting}
-      />
-      <button type="submit" disabled={isLoading}>
-        {isLoading ? "Checking availability..." : "Check Availability"}
-      </button>
-      {errorMessage && <p>{errorMessage}</p>}
-      {availableTimes.map((slot) => (
-        <button type="button" key={slot} onClick={() => setTime(slot)}>
-          {" "}
-          {slot}
-        </button>
-      ))}
-      {time && <p>Selected time: {time}</p>}
-      {hasSearched && availableTimes.length === 0 && (
-        <p>No available times. Please try another date.</p>
-      )}
-      {time && (
+  <main className="form-page">
+    <div className="form-container booking-container">
+
+      <h1>Book a table.</h1>
+
+      <form onSubmit={handleCheckAvailability}>
+
+        <div className="booking-fields">
+
+          <div className="form-group">
+            <label htmlFor="date">Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => {
+                setDate(e.target.value);
+                resetAvailability();
+              }}
+              required
+              disabled={isLoading || isSubmitting}
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="guests">Number of guests</label>
+            <input
+              id="guests"
+              type="number"
+              value={guests}
+              onChange={(e) => {
+                setGuests(Number(e.target.value));
+                resetAvailability();
+              }}
+              min={1}
+              max={8}
+              required
+              disabled={isLoading || isSubmitting}
+            />
+          </div>
+
+        </div>
+
         <button
-          type="button"
-          onClick={handleCreateReservation}
-          disabled={isSubmitting}
+          className="form-button"
+          type="submit"
+          disabled={isLoading || isSubmitting}
         >
-          {isSubmitting ? "Confirming..." : "Confirm Reservation"}
+          {isLoading ? "Checking availability..." : "Check Availability"}
         </button>
-      )}
-    </form>
-  );
+
+        {availableTimes.length > 0 && (
+          <section className="availability-section">
+            <h3>Available times</h3>
+
+            <div className="time-slots">
+              {availableTimes.map((slot) => (
+                <button
+                  className={`time-slot ${time === slot ? "selected" : ""}`}
+                  type="button"
+                  key={slot}
+                  onClick={() => setTime(slot)}
+                  disabled={isSubmitting}
+                  aria-pressed={time === slot}
+                >
+                  {slot}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {time && (
+          <p className="selected-time">Selected time: {time}</p>
+        )}
+
+        {hasSearched && availableTimes.length === 0 && (
+          <p className="form-message">
+            No available times. Please try another date.
+          </p>
+        )}
+
+        {errorMessage && (
+          <p className="form-error">{errorMessage}</p>
+        )}
+
+        {time && (
+          <button
+            className="form-button confirm-button"
+            type="button"
+            onClick={handleCreateReservation}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Confirming..." : "Confirm Reservation"}
+          </button>
+        )}
+
+      </form>
+    </div>
+  </main>
+);
 }
 
 export default BookTablePage;
