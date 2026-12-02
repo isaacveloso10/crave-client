@@ -57,5 +57,15 @@ function getReservations(date, token){
       }
     );
 }
-export { getAvailability, createReservation, getReservation, getMyReservations, updateReservation, getReservations };
+
+function deleteReservation(id, token) {
+    return api.delete(`/reservations/${id}`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+}
+
+export { getAvailability, createReservation, getReservation, getMyReservations, 
+    updateReservation, getReservations, deleteReservation };
 

@@ -1,16 +1,22 @@
-import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useState, useEffect, useContext } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   getReservation,
   updateReservation,
+  deleteReservation
 } from "../services/reservation.service";
+import { AuthContext } from "../context/auth.context";
 
 function ReservationDetailsPage() {
   const [reservation, setReservation] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [isCancelling, setIsCancelling] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
+  const isStaff = user?.role === "staff";
 
   async function fetchReservation() {
     setIsLoading(true);
@@ -53,6 +59,25 @@ function ReservationDetailsPage() {
     }
   }
 
+  async function handleDeleteReservation() {
+    if (!window.confirm("Are you sure you want to delete this reservation? This action cannot be undone.")) {
+  return;
+}
+    setIsDeleting(true);
+    setErrorMessage("");
+    const token = localStorage.getItem("authToken");
+    try {
+      await deleteReservation(id, token);
+      navigate("/dashboard");
+    } catch (error) {
+      setErrorMessage(
+        error.response?.data?.message || "Failed to delete reservation",
+      );
+    } finally {
+      setIsDeleting(false);
+    }
+}
+
   if (isLoading) {
     return <p>Loading reservation...</p>;
   }
@@ -68,6 +93,12 @@ function ReservationDetailsPage() {
   return (
     <div>
       <h1>Reservation Details</h1>
+      {isStaff && (
+  <div>
+    <p>Customer: {reservation.user.name}</p>
+    <p>Email: {reservation.user.email}</p>
+  </div>
+)}
       <p>Date: {reservation.date.split("T")[0]}</p>
       <p>Time: {reservation.time}</p>
       <p>Number of guests: {reservation.guests}</p>
@@ -88,7 +119,23 @@ function ReservationDetailsPage() {
         </button>
       )}
       {errorMessage && <p>{errorMessage}</p>}
+
+      {isStaff && reservation.status === "cancelled" && (
+        <button
+        type="button"
+        onClick={handleDeleteReservation}
+        disabled={isDeleting}
+        >
+        {isDeleting ? "Deleting..." : "Delete Reservation"}
+        </button>
+      )}
+
+      <Link to={isStaff ? "/dashboard" : "/my-reservations"}>
+  {isStaff ? "Back to Dashboard" : "Back to My Reservations"}
+</Link>
     </div>
   );
 }
+
+
 export default ReservationDetailsPage;
