@@ -38,22 +38,57 @@ function BookingConfirmationPage() {
   }
 
   return (
-    <div>
+  <main className="form-page">
+    <div className="form-container booking-container">
+
       <h1>
         {reservation.status === "confirmed"
-          ? "Reservation confirmed!"
+          ? "Reservation confirmed"
           : "Reservation cancelled"}
       </h1>
-      <p>Date: {reservation.date.split("T")[0]}</p>
-      <p>Time: {reservation.time}</p>
-      <p>Number of guests: {reservation.guests}</p>
-      <p>Table number: {reservation.table.number} </p>
-      <p>Reservation status: {reservation.status}</p>
 
-      <Link to="/">Back to Home</Link>
-      <Link to="/book-table">Book Another Table</Link>
+      <div className="reservation-summary">
+
+        <div className="reservation-row">
+          <span>Date</span>
+          <strong>{reservation.date.split("T")[0]}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Time</span>
+          <strong>{reservation.time}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Number of guests</span>
+          <strong>{reservation.guests}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Table number</span>
+          <strong>{reservation.table.number}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Status</span>
+          <strong>{reservation.status}</strong>
+        </div>
+
+      </div>
+
+      <div className="reservation-actions">
+        <Link to="/" className="form-button">
+          Back to Home
+        </Link>
+
+        <Link to="/book-table" className="outline-button">
+          Book Another Table
+        </Link>
+      </div>
+
     </div>
-  );
+  </main>
+);
 }
 
 export default BookingConfirmationPage;

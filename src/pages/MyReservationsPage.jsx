@@ -37,21 +37,54 @@ function MyReservationsPage() {
   }
 
   return (
-    <div>
-      <h1>My Reservations</h1>
+  <main className="reservations-page">
+    <h1>My Reservations.</h1>
+
+    <div className="reservations-list">
       {reservations.map((reservation) => (
-        <div key={reservation._id}>
-          <p>Date: {reservation.date.split("T")[0]}</p>
-          <p>Time: {reservation.time}</p>
-          <p>Number of guests: {reservation.guests}</p>
-          <p>Table number: {reservation.table.number} </p>
-          <p>Reservation status: {reservation.status}</p>
-           <Link to={`/reservations/${reservation._id}`}>View Details</Link>
+        <div className="reservation-card" key={reservation._id}>
+
+          <div className="reservation-card-header">
+            <h2>{reservation.date.split("T")[0]}</h2>
+
+            <span className={`reservation-status ${reservation.status}`}>
+              {reservation.status}
+            </span>
+          </div>
+
+          <div className="reservation-card-info">
+
+            <div>
+              <span>Time</span>
+              <h3>{reservation.time}</h3>
+            </div>
+
+            <div>
+              <span>Guests</span>
+              <h3>{reservation.guests}</h3>
+            </div>
+
+            <div>
+              <span>Table</span>
+              <h3>{reservation.table.number}</h3>
+            </div>
+
+          </div>
+
+          <div className="reservation-card-actions">
+            <Link
+              to={`/reservations/${reservation._id}`}
+              className="outline-button"
+            >
+              View Details ↗
+            </Link>
+          </div>
+
         </div>
       ))}
-     
     </div>
-  );
+  </main>
+);
 }
 
 export default MyReservationsPage;

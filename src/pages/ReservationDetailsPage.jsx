@@ -91,50 +91,104 @@ function ReservationDetailsPage() {
   }
 
   return (
-    <div>
-      <h1>Reservation Details</h1>
-      {isStaff && (
-  <div>
-    <p>Customer: {reservation.user.name}</p>
-    <p>Email: {reservation.user.email}</p>
-  </div>
-)}
-      <p>Date: {reservation.date.split("T")[0]}</p>
-      <p>Time: {reservation.time}</p>
-      <p>Number of guests: {reservation.guests}</p>
-      <p>Table number: {reservation.table.number} </p>
-      <p>Reservation status: {reservation.status}</p>
-      {reservation.status === "confirmed" && (
-        <Link to={`/reservations/${reservation._id}/edit`}>
-          Edit Reservation
+  <main className="form-page">
+    <div className="form-container booking-container">
+
+      <h1>Reservation Details.</h1>
+
+      <div className="reservation-summary">
+
+        {isStaff && (
+          <>
+            <div className="reservation-row">
+              <span>Customer</span>
+              <strong>{reservation.user.name}</strong>
+            </div>
+
+            <div className="reservation-row">
+              <span>Email</span>
+              <strong>{reservation.user.email}</strong>
+            </div>
+          </>
+        )}
+
+        <div className="reservation-row">
+          <span>Date</span>
+          <strong>{reservation.date.split("T")[0]}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Time</span>
+          <strong>{reservation.time}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Number of guests</span>
+          <strong>{reservation.guests}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Table number</span>
+          <strong>{reservation.table.number}</strong>
+        </div>
+
+        <div className="reservation-row">
+          <span>Status</span>
+          <strong className={`reservation-status ${reservation.status}`}>
+            {reservation.status}
+          </strong>
+        </div>
+
+      </div>
+
+      <div className="reservation-actions">
+
+        {reservation.status === "confirmed" && (
+          <>
+            <Link
+              to={`/reservations/${reservation._id}/edit`}
+              className="form-button"
+            >
+              Edit Reservation
+            </Link>
+
+            <button
+              className="outline-button"
+              type="button"
+              onClick={handleCancelReservation}
+              disabled={isCancelling}
+            >
+              {isCancelling ? "Cancelling..." : "Cancel Reservation"}
+            </button>
+          </>
+        )}
+
+        {isStaff && reservation.status === "cancelled" && (
+          <button
+            className="outline-button"
+            type="button"
+            onClick={handleDeleteReservation}
+            disabled={isDeleting}
+          >
+            {isDeleting ? "Deleting..." : "Delete Reservation"}
+          </button>
+        )}
+
+        {errorMessage && (
+          <p className="form-error">{errorMessage}</p>
+        )}
+
+      </div>
+
+      <p className="form-footer">
+        <Link to={isStaff ? "/dashboard" : "/my-reservations"}>
+          {isStaff ? "← Back to Dashboard" : "← Back to My Reservations"}
         </Link>
-      )}
-      {reservation.status === "confirmed" && (
-        <button
-          type="button"
-          onClick={handleCancelReservation}
-          disabled={isCancelling}
-        >
-          {isCancelling ? "Cancelling..." : "Cancel Reservation"}
-        </button>
-      )}
-      {errorMessage && <p>{errorMessage}</p>}
+      </p>
 
-      {isStaff && reservation.status === "cancelled" && (
-        <button
-        type="button"
-        onClick={handleDeleteReservation}
-        disabled={isDeleting}
-        >
-        {isDeleting ? "Deleting..." : "Delete Reservation"}
-        </button>
-      )}
-
-      <Link to={isStaff ? "/dashboard" : "/my-reservations"}>
-  {isStaff ? "Back to Dashboard" : "Back to My Reservations"}
-</Link>
     </div>
-  );
+  </main>
+);
 }
 
 

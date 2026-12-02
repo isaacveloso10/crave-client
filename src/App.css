@@ -272,3 +272,151 @@
 .confirm-button {
   margin-top: 20px;
 }
+
+/* ==================== RESERVATIONS ==================== */
+
+.reservation-summary {
+  margin: 30px 0;
+}
+
+.reservation-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--burgundy);
+  font-size: 14px;
+}
+
+.reservation-row span {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.reservation-row strong {
+  font-weight: 600;
+  text-transform: capitalize;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.reservation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reservation-actions a {
+  text-align: center;
+  font-size: 14px;
+}
+
+.outline-button {
+  display: inline-block;
+  padding: 16px;
+  background-color: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: 0.2s ease;
+}
+
+.outline-button:hover:not(:disabled) {
+  background-color: var(--burgundy);
+  color: var(--cream);
+}
+
+/* ==================== MY RESERVATIONS ==================== */
+
+.reservations-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  color: var(--burgundy);
+}
+
+.reservations-page h1 {
+  font-size: 48px;
+  letter-spacing: -2px;
+  margin: 0 0 30px;
+}
+
+.reservations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reservation-card {
+  border: 1px solid var(--burgundy);
+  padding: 25px;
+}
+
+.reservation-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--burgundy);
+  padding-bottom: 15px;
+}
+
+.reservation-card-header h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.reservation-card-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 25px 0;
+}
+
+.reservation-card-info span {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.reservation-card-info h3 {
+  font-size: 24px;
+  margin: 8px 0 0;
+}
+
+.reservation-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.reservation-card-actions a {
+  font-size: 12px;
+}
+
+/* ==================== RESERVATION STATUS ==================== */
+
+.reservation-status {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.reservation-status.confirmed {
+  color: #356B43;
+}
+
+.reservation-status.cancelled {
+  color: #777777;
+}
+
+.reservation-row .reservation-status {
+  text-transform: uppercase;
+}
+
+/* ==================== EDIT RESERVATION ==================== */
+
+.current-time {
+  font-size: 13px;
+  margin: 0 0 20px;
+}

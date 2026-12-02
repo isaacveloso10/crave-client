@@ -108,60 +108,119 @@ function EditReservationPage() {
     }
   }
 
-  return (
-    <div>
-      <h1>Edit Reservation</h1>
+return (
+  <main className="form-page">
+    <div className="form-container booking-container">
+
+      <h1>Edit Reservation.</h1>
+
       <form onSubmit={handleCheckAvailability}>
-        <label>Date:</label>
-        <input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          required
+
+        <div className="booking-fields">
+
+          <div className="form-group">
+            <label htmlFor="date">Date</label>
+            <input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => {
+                setDate(e.target.value);
+                resetAvailability();
+              }}
+              required
+              disabled={isCheckingAvailability || isSubmitting}
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="guests">Number of guests</label>
+            <input
+              id="guests"
+              type="number"
+              value={guests}
+              min={1}
+              max={8}
+              onChange={(e) => {
+                setGuests(Number(e.target.value));
+                resetAvailability();
+              }}
+              required
+              disabled={isCheckingAvailability || isSubmitting}
+            />
+          </div>
+
+        </div>
+
+        <p className="current-time">
+          Current reservation time: <strong>{reservation.time}</strong>
+        </p>
+
+        <button
+          className="form-button"
+          type="submit"
           disabled={isCheckingAvailability || isSubmitting}
-        />
-        <label>Number of guests:</label>
-        <input
-          type="number"
-          value={guests}
-          min={1}
-          max={8}
-          onChange={(e) => setGuests(Number(e.target.value))}
-          required
-          disabled={isCheckingAvailability || isSubmitting}
-        />
-        <p>Current reservation time: {reservation.time}</p>
-        {time && <p>Selected time: {time}</p>}
-        <button type="submit" disabled={isCheckingAvailability || isSubmitting}>
+        >
           {isCheckingAvailability ? "Checking..." : "Check Availability"}
         </button>
-        {availableTimes.map((slot) => (
-          <button key={slot} 
-          type="button" 
-          onClick={() => setTime(slot)}
-          disabled={isSubmitting || isCheckingAvailability}>
-            {slot}
-            
-          </button>
-          
-        ))}
-        {hasSearched && availableTimes.includes(time) && (
-        <button 
-        type="button"
-        onClick={handleUpdateReservation}
-        disabled={isCheckingAvailability || isSubmitting}>
-          {isSubmitting ? "Saving..." : "Save Changes"}
-        </button>
-  )}
-  {hasSearched && availableTimes.length === 0 && (
-  <p>No available time slots.</p>
-)}
 
-{errorMessage && <p>{errorMessage}</p>}
+        {availableTimes.length > 0 && (
+          <section className="availability-section">
+            <h3>Available times</h3>
+
+            <div className="time-slots">
+              {availableTimes.map((slot) => (
+                <button
+                  className={`time-slot ${time === slot ? "selected" : ""}`}
+                  key={slot}
+                  type="button"
+                  onClick={() => setTime(slot)}
+                  disabled={isSubmitting || isCheckingAvailability}
+                  aria-pressed={time === slot}
+                >
+                  {slot}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {hasSearched && time && (
+          <p className="selected-time">
+            Selected time: <strong>{time}</strong>
+          </p>
+        )}
+
+        {hasSearched && availableTimes.length === 0 && (
+          <p className="form-message">No available time slots.</p>
+        )}
+
+        {errorMessage && (
+          <p className="form-error">{errorMessage}</p>
+        )}
+
+        {hasSearched && availableTimes.includes(time) && (
+          <button
+            className="form-button confirm-button"
+            type="button"
+            onClick={handleUpdateReservation}
+            disabled={isCheckingAvailability || isSubmitting}
+          >
+            {isSubmitting ? "Saving..." : "Save Changes"}
+          </button>
+        )}
+
       </form>
-      <Link to={`/reservations/${id}`}>Back to Reservation Details</Link>
+
+      <p className="form-footer">
+        <Link to={`/reservations/${id}`}>
+          ← Back to Reservation Details
+        </Link>
+      </p>
+
     </div>
-  );
+  </main>
+);
 }
 
 export default EditReservationPage;
