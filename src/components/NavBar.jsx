@@ -11,14 +11,22 @@ function NavBar() {
     navigate("/");
   }
 
-  return (
-    <nav>
-      <Link to="/">CRAVE.</Link>
+return (
+  <nav className="navbar">
 
+    <div className="nav-left">
       {(!isLoggedIn || user.role === "customer") && (
         <Link to="/book-table">Book a Table</Link>
       )}
 
+      {isLoggedIn && user.role === "staff" && (
+        <Link to="/dashboard">Dashboard</Link>
+      )}
+    </div>
+
+    <Link to="/" className="nav-logo">CRAVE.</Link>
+
+    <div className="nav-right">
       {!isLoggedIn && (
         <>
           <Link to="/login">Login</Link>
@@ -27,19 +35,19 @@ function NavBar() {
       )}
 
       {isLoggedIn && user.role === "staff" && (
-        <Link to="/dashboard">Dashboard</Link>
-      )}
-
-      {isLoggedIn && user.role === "staff" && (
         <Link to="/dashboard/tables">Manage Tables</Link>
       )}
 
       {isLoggedIn && user.role === "customer" && (
-    <Link to="/my-reservations">My Reservations</Link>
-)}
-      {isLoggedIn && <button onClick={handleLogout}>Logout</button>}
-    </nav>
-  );
-}
+        <Link to="/my-reservations">My Reservations</Link>
+      )}
 
-export default NavBar;
+      {isLoggedIn && (
+        <button onClick={handleLogout}>Logout</button>
+      )}
+    </div>
+
+  </nav>
+);
+}
+export default NavBar

@@ -1,10 +1,10 @@
 function Footer() {
   return (
-  <footer>
-    <p>CRAVE.</p>
-    <p>© 2026 CRAVE. All rights reserved.</p>
-  </footer>
-);
+    <footer className="footer">
+      <p>Restaurant & Bar. Lisbon</p>
+      <p>© 2026 CRAVE.</p>
+    </footer>
+  );
 }
 
-export default Footer
+export default Footer;
