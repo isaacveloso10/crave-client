@@ -46,9 +46,10 @@ function MyReservationsPage() {
           <p>Number of guests: {reservation.guests}</p>
           <p>Table number: {reservation.table.number} </p>
           <p>Reservation status: {reservation.status}</p>
+           <Link to={`/reservations/${reservation._id}`}>View Details</Link>
         </div>
       ))}
-      <Link to={`/reservations/${reservations._id}`}>View Details</Link>
+     
     </div>
   );
 }

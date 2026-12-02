@@ -28,5 +28,13 @@ function getMyReservations(token) {
     });
 }
 
-export { getAvailability, createReservation, getReservation, getMyReservations };
+function updateReservation(id, requestBody, token) {
+    return api.patch(`/reservations/${id}`, requestBody, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+}
+
+export { getAvailability, createReservation, getReservation, getMyReservations, updateReservation };
 
