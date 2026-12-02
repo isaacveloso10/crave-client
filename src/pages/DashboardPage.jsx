@@ -28,24 +28,42 @@ function DashboardPage() {
   fetchReservations();
 }, [date]);
   return (
-    <div>
-      <label>Date</label>
-      <input
-        type="date"
-        value={date}
-        onChange={(e) => {
-          setDate(e.target.value);
-        }}
-        required
-      />
-{isLoading && <p>Loading reservations...</p>}
+  <main className="dashboard-page">
 
-{errorMessage && <p>{errorMessage}</p>}
+    <div className="dashboard-header">
+      <h1>Dashboard.</h1>
 
-{!isLoading && !errorMessage && (
-  <Calendar reservations={reservations} />
-)}    </div>
+      <div className="form-group dashboard-date">
+        <label htmlFor="date">Reservation date</label>
+        <input
+          id="date"
+          type="date"
+          value={date}
+          onChange={(e) => {
+            if (e.target.value) {
+              setDate(e.target.value);
+            }
+          }}
+          required
+        />
+      </div>
+    </div>
+
+    {isLoading && (
+      <p className="form-message">Loading reservations...</p>
     )}
+
+    {errorMessage && (
+      <p className="form-error">{errorMessage}</p>
+    )}
+
+    {!isLoading && !errorMessage && (
+      <Calendar reservations={reservations} />
+    )}
+
+  </main>
+);
+}
   
 
 

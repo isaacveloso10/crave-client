@@ -5,50 +5,97 @@ function Calendar({ reservations }) {
 
   const dinnerTimes = ["19:00", "19:30", "20:00", "20:30", "21:00", "21:30"];
 
-  return (
-    <div>
-      <h1>Lunch</h1>
+ return (
+  <div className="calendar">
 
-      {lunchTimes.map((slot) => (
-        <div key={slot}>
-          <h3>{slot}</h3>
-          {reservations
-            .filter((reservation) => reservation.time === slot)
-            .map((reservation) => (
-              <div key={reservation._id}>
-                <p>{reservation.user.name}</p>
-                <p>Guests: {reservation.guests}</p>
-                <p>Table: {reservation.table.number} </p>
-                <p>Status: {reservation.status}</p>
-                <Link to={`/reservations/${reservation._id}`}>
-                  View Details
-                </Link>
-              </div>
-            ))}
-        </div>
-      ))}
+    <section className="calendar-section">
+      <h2>Lunch</h2>
 
-      <h1>Dinner</h1>
-      {dinnerTimes.map((slot) => (
-        <div key={slot}>
-          <h3>{slot}</h3>
-          {reservations
-            .filter((reservation) => reservation.time === slot)
-            .map((reservation) => (
-              <div key={reservation._id}>
-                <p>{reservation.user.name}</p>
-                <p>Guests: {reservation.guests}</p>
-                <p>Table: {reservation.table.number}</p>
-                <p>Status: {reservation.status}</p>
-                <Link to={`/reservations/${reservation._id}`}>
-                  View Details
-                </Link>
-              </div>
-            ))}
-        </div>
-      ))}
-    </div>
-  );
+      <div className="calendar-grid">
+        {lunchTimes.map((slot) => (
+          <div className="calendar-slot" key={slot}>
+
+            <h3 className="slot-header">{slot}</h3>
+
+            <div className="slot-content">
+
+              {!reservations.some((reservation) => reservation.time === slot) && (
+                <p className="empty-slot">No reservations</p>
+              )}
+
+              {reservations
+                .filter((reservation) => reservation.time === slot)
+                .map((reservation) => (
+                  <div className="calendar-reservation" key={reservation._id}>
+
+                    <h4>{reservation.user.name}</h4>
+
+                    <p>
+                      {reservation.guests} guests · Table {reservation.table.number}
+                    </p>
+
+                    <span className={`reservation-status ${reservation.status}`}>
+                      {reservation.status}
+                    </span>
+
+                    <Link to={`/reservations/${reservation._id}`}>
+                      View Details ↗
+                    </Link>
+
+                  </div>
+                ))}
+
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section className="calendar-section">
+      <h2>Dinner</h2>
+
+      <div className="calendar-grid">
+        {dinnerTimes.map((slot) => (
+          <div className="calendar-slot" key={slot}>
+
+            <h3 className="slot-header">{slot}</h3>
+
+            <div className="slot-content">
+
+              {!reservations.some((reservation) => reservation.time === slot) && (
+                <p className="empty-slot">No reservations</p>
+              )}
+
+              {reservations
+                .filter((reservation) => reservation.time === slot)
+                .map((reservation) => (
+                  <div className="calendar-reservation" key={reservation._id}>
+
+                    <h4>{reservation.user.name}</h4>
+
+                    <p>
+                      {reservation.guests} guests · Table {reservation.table.number}
+                    </p>
+
+                    <span className={`reservation-status ${reservation.status}`}>
+                      {reservation.status}
+                    </span>
+
+                    <Link to={`/reservations/${reservation._id}`}>
+                      View Details ↗
+                    </Link>
+
+                  </div>
+                ))}
+
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </div>
+);
 }
 
 export default Calendar;
