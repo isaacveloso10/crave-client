@@ -41,6 +41,7 @@ function ManageTablesPage() {
   return (
     <div>
       <h1>Manage Tables</h1>
+      <Link to="/dashboard/tables/add">Add Table</Link>
       {tables.map((table) => (
         <div key={table._id}>
           <p>Table number: {table.number} </p>
