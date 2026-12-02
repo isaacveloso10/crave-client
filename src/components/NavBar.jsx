@@ -13,7 +13,7 @@ function NavBar() {
 
   return (
     <nav>
-      <Link to="/">Table Now</Link>
+      <Link to="/">CRAVE.</Link>
 
       {(!isLoggedIn || user.role === "customer") && (
         <Link to="/book-table">Book a Table</Link>

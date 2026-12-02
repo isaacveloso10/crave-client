@@ -1,8 +1,8 @@
 function Footer() {
   return (
   <footer>
-    <p>Table Now</p>
-    <p>© 2026 Table Now. All rights reserved.</p>
+    <p>CRAVE.</p>
+    <p>© 2026 CRAVE. All rights reserved.</p>
   </footer>
 );
 }
