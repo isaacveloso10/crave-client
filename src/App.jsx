@@ -16,6 +16,7 @@ import ReservationDetailsPage from "./pages/ReservationDetailsPage";
 import EditReservationPage from "./pages/EditReservationPage";
 import ManageTablesPage from "./pages/ManageTablesPage";
 import AddTablePage from "./pages/AddTablePage";
+import EditTablePage from "./pages/EditTablePage";
 
 function App() {
   return (
@@ -77,6 +78,14 @@ function App() {
           element={
             <StaffRoute>
               <AddTablePage />
+            </StaffRoute>
+          }
+        />
+         <Route
+          path="/dashboard/tables/:id/edit"
+          element={
+            <StaffRoute>
+              <EditTablePage />
             </StaffRoute>
           }
         />
