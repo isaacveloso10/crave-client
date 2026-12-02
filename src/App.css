@@ -297,7 +297,6 @@
 
 .reservation-row strong {
   font-weight: 600;
-  text-transform: capitalize;
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -619,4 +618,218 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+  .navbar {
+    padding: 20px 25px;
+  }
+
+  .nav-left,
+  .nav-right {
+    gap: 15px;
+  }
+
+  .nav-left a,
+  .nav-right a,
+  .nav-right button {
+    font-size: 12px;
+  }
+
+  .home-page {
+    padding: 0 25px;
+  }
+
+  .home-intro h2 {
+    font-size: 40px;
+  }
+
+  .reservations-page,
+  .dashboard-page {
+    padding: 40px 25px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    padding: 25px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+
+  .navbar {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px 15px;
+  }
+
+  .nav-logo {
+    grid-row: 1;
+    justify-self: center;
+    font-size: 38px;
+  }
+
+  .nav-left,
+  .nav-right {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  /* HOME PAGE */
+
+  .home-page {
+    padding: 0 15px;
+  }
+
+  .home-heading h1 {
+    font-size: 27vw;
+    margin: 25px 0 10px;
+  }
+
+  .home-subheading {
+    font-size: 10px;
+  }
+
+  .home-hero img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .home-intro {
+    padding: 50px 10px;
+  }
+
+  .home-intro h2 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .home-intro p {
+    font-size: 14px;
+  }
+
+  /* FORMS */
+
+  .form-page {
+    padding: 40px 20px;
+  }
+
+  .form-container h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 16px;
+    min-width: 0;
+  }
+
+  .booking-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* RESERVATIONS */
+
+  .reservations-page,
+  .dashboard-page {
+    padding: 35px 20px;
+  }
+
+  .reservations-page h1,
+  .dashboard-header h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .reservation-card {
+    padding: 15px;
+  }
+
+  .reservation-card-header {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .reservation-card-header h2 {
+    font-size: 20px;
+  }
+
+  .reservation-card-info h3 {
+    font-size: 20px;
+  }
+
+  .reservation-card-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* STAFF DASHBOARD */
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+
+  .dashboard-date {
+    width: 100%;
+  }
+
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-slot {
+    min-height: 100px;
+  }
+
+  .calendar-section h2 {
+    font-size: 24px;
+  }
+
+  .calendar-reservation {
+    overflow-wrap: anywhere;
+  }
+
+  /* TABLE MANAGEMENT */
+
+  .management-table {
+    min-width: 500px;
+  }
+
+  .management-table th,
+  .management-table td {
+    padding: 15px;
+  }
+
+  .table-actions {
+    gap: 15px;
+  }
+
+  /* FOOTER */
+
+  .footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    padding: 20px 15px;
+  }
+
 }
