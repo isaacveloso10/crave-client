@@ -58,6 +58,7 @@
   background-color: var(--burgundy);
   color: var(--cream);
   padding: 25px 40px;
+  margin-top: auto;
 }
 
 .footer-logo {
@@ -142,3 +143,80 @@
   color: var(--burgundy);
 }
 
+/* ==================== FORMS ==================== */
+
+.form-page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  color: var(--burgundy);
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-container h1 {
+  font-size: 42px;
+  letter-spacing: -2px;
+  margin: 0 0 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--burgundy);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--burgundy);
+  font-size: 14px;
+}
+
+.form-button {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--burgundy);
+  color: var(--cream);
+  border: 1px solid var(--burgundy);
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: 0.2s ease;
+}
+
+.form-button:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--burgundy);
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.form-footer a {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.form-error {
+  font-size: 13px;
+  color: #B42318;
+}
