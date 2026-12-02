@@ -13,45 +13,61 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import BookingConfirmationPage from "./pages/BookingConfirmationPage";
 import MyReservationsPage from "./pages/MyReservationsPage";
 import ReservationDetailsPage from "./pages/ReservationDetailsPage";
-
+import EditReservationPage from "./pages/EditReservationPage";
 
 function App() {
   return (
     <>
       <NavBar />
-    <Routes>
-  <Route path="/" element={<HomePage />} />
-  <Route path="/book-table" element={<BookTablePage />} />
-  <Route
-    path="/dashboard"
-    element={
-        <StaffRoute>
-            <DashboardPage />
-        </StaffRoute>
-    }
-/>
-<Route path="/reservations/:id/confirmation" element={
-    <ProtectedRoute>
-      <BookingConfirmationPage />
-    </ProtectedRoute>
-  } />
-  <Route path="/my-reservations" element={
-    <ProtectedRoute>
-      <MyReservationsPage />
-    </ProtectedRoute>
-  } />
-  <Route path="/reservations/:id" element={
-    <ProtectedRoute>
-      <ReservationDetailsPage />
-    </ProtectedRoute>
-  } />
-  <Route path="/login" element={<LoginPage />} />
-  <Route path="/signup" element={<SignupPage />} />
-  <Route path="*" element={<NotFoundPage />} />
-  
-</Routes>
-    <Footer />
-</>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/book-table" element={<BookTablePage />} />
+        <Route
+          path="/dashboard"
+          element={
+            <StaffRoute>
+              <DashboardPage />
+            </StaffRoute>
+          }
+        />
+        <Route
+          path="/reservations/:id/confirmation"
+          element={
+            <ProtectedRoute>
+              <BookingConfirmationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-reservations"
+          element={
+            <ProtectedRoute>
+              <MyReservationsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reservations/:id"
+          element={
+            <ProtectedRoute>
+              <ReservationDetailsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reservations/:id/edit"
+          element={
+            <ProtectedRoute>
+              <EditReservationPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      <Footer />
+    </>
   );
 }
 

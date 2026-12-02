@@ -33,7 +33,7 @@ function ReservationDetailsPage() {
 
   async function handleCancelReservation() {
     if (!window.confirm("Are you sure you want to cancel this reservation?")) {
-        return;
+      return;
     }
     setIsCancelling(true);
     setErrorMessage("");
@@ -74,15 +74,21 @@ function ReservationDetailsPage() {
       <p>Table number: {reservation.table.number} </p>
       <p>Reservation status: {reservation.status}</p>
       {reservation.status === "confirmed" && (
-    <button 
-    type="button"
-    onClick={handleCancelReservation}
-    disabled={isCancelling}>
-        {isCancelling ? "Cancelling..." : "Cancel Reservation"}
-    </button>
-       )}
-       {errorMessage && <p>{errorMessage}</p>}
-        </div>
+        <Link to={`/reservations/${reservation._id}/edit`}>
+          Edit Reservation
+        </Link>
+      )}
+      {reservation.status === "confirmed" && (
+        <button
+          type="button"
+          onClick={handleCancelReservation}
+          disabled={isCancelling}
+        >
+          {isCancelling ? "Cancelling..." : "Cancel Reservation"}
+        </button>
+      )}
+      {errorMessage && <p>{errorMessage}</p>}
+    </div>
   );
 }
 export default ReservationDetailsPage;

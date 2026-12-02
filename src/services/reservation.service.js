@@ -1,7 +1,18 @@
 import api from "./api";
 
-function getAvailability(date, guests) {
-    return api.get(`/availability?date=${date}&guests=${guests}`);
+function getAvailability(date, guests, reservationId, token) {
+  if (reservationId) {
+    return api.get(
+      `/availability?date=${date}&guests=${guests}&reservationId=${reservationId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+  }
+
+  return api.get(`/availability?date=${date}&guests=${guests}`);
 }
 
 function createReservation(requestBody, token) {
