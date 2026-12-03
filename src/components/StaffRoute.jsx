@@ -5,9 +5,13 @@ import { AuthContext } from "../context/auth.context";
 function StaffRoute({ children }) {
     const { isLoggedIn, isLoading, user } = useContext(AuthContext);
 
-    if(isLoading){
-        return <p>Loading...</p>
-    }
+   if (isLoading) {
+  return (
+    <main className="page-state">
+      <p>Loading...</p>
+    </main>
+  );
+}
 
     if(!isLoggedIn){
         return <Navigate to="/login" replace />;

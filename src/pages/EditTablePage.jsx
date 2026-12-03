@@ -60,12 +60,25 @@ function EditTablePage() {
 }
   }
 
-  if (isLoading) {
-  return <p>Loading table...</p>;
+ if (isLoading) {
+  return (
+    <main className="page-state">
+      <p>Loading table...</p>
+    </main>
+  );
 }
 
 if (errorMessage && number === "") {
-  return <p>{errorMessage}</p>;
+  return (
+    <main className="page-state">
+      <h2>Something went wrong.</h2>
+      <p>{errorMessage}</p>
+
+      <Link to="/dashboard/tables" className="booking-button">
+        Back to Manage Tables
+      </Link>
+    </main>
+  );
 }
 
   return (

@@ -79,16 +79,43 @@ function ReservationDetailsPage() {
 }
 
   if (isLoading) {
-    return <p>Loading reservation...</p>;
-  }
+  return (
+    <main className="page-state">
+      <p>Loading reservation...</p>
+    </main>
+  );
+}
 
-  if (errorMessage && !reservation) {
-    return <p>{errorMessage}</p>;
-  }
+if (errorMessage && !reservation) {
+  return (
+    <main className="page-state">
+      <h2>Something went wrong.</h2>
+      <p>{errorMessage}</p>
 
-  if (!reservation) {
-    return <p>Reservation not found</p>;
-  }
+      <Link
+        to={isStaff ? "/dashboard" : "/my-reservations"}
+        className="booking-button"
+      >
+        {isStaff ? "Back to Dashboard" : "Back to My Reservations"}
+      </Link>
+    </main>
+  );
+}
+
+if (!reservation) {
+  return (
+    <main className="page-state">
+      <h2>Reservation not found.</h2>
+
+      <Link
+        to={isStaff ? "/dashboard" : "/my-reservations"}
+        className="booking-button"
+      >
+        {isStaff ? "Back to Dashboard" : "Back to My Reservations"}
+      </Link>
+    </main>
+  );
+}
 
   return (
   <main className="form-page">

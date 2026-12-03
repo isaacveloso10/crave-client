@@ -24,17 +24,34 @@ function MyReservationsPage() {
     fetchReservations();
   }, []);
 
-  if (isLoading) {
-    return <p>Loading reservations...</p>;
-  }
+ if (isLoading) {
+  return (
+    <main className="page-state">
+      <p>Loading reservations...</p>
+    </main>
+  );
+}
 
-  if (errorMessage) {
-    return <p>{errorMessage}</p>;
-  }
+if (errorMessage) {
+  return (
+    <main className="page-state">
+      <p>{errorMessage}</p>
+    </main>
+  );
+}
 
-  if (reservations.length === 0) {
-    return <p>You have no reservations yet.</p>;
-  }
+if (reservations.length === 0) {
+  return (
+    <main className="page-state">
+      <h2>No reservations yet.</h2>
+      <p>You haven't made any reservations.</p>
+
+      <Link to="/book-table" className="booking-button">
+        Book a Table
+      </Link>
+    </main>
+  );
+}
 
   return (
   <main className="reservations-page">

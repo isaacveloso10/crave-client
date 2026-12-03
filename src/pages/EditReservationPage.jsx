@@ -64,21 +64,54 @@ function EditReservationPage() {
     }
   }
 
-  if (isLoading) {
-    return <p>Loading reservation...</p>;
-  }
+ if (isLoading) {
+  return (
+    <main className="page-state">
+      <p>Loading reservation...</p>
+    </main>
+  );
+}
 
-  if (errorMessage && !reservation) {
-    return <p>{errorMessage}</p>;
-  }
+if (errorMessage && !reservation) {
+  return (
+    <main className="page-state">
+      <h2>Something went wrong.</h2>
+      <p>{errorMessage}</p>
 
-  if (!reservation) {
-    return <p>Reservation not found</p>;
-  }
+      <Link to="/" className="booking-button">
+        Back to Home
+      </Link>
+    </main>
+  );
+}
 
-  if (reservation.status === "cancelled") {
-    return <p>Cancelled reservations cannot be edited</p>;
-  }
+if (!reservation) {
+  return (
+    <main className="page-state">
+      <h2>Reservation not found.</h2>
+
+      <Link to="/" className="booking-button">
+        Back to Home
+      </Link>
+    </main>
+  );
+}
+
+if (reservation.status === "cancelled") {
+  return (
+    <main className="page-state">
+      <h2>Reservation cancelled.</h2>
+      <p>Cancelled reservations cannot be edited.</p>
+
+      <Link
+        to={`/reservations/${id}`}
+        className="booking-button"
+      >
+        Back to Reservation Details
+      </Link>
+    </main>
+  );
+}
 
   function resetAvailability() {
     setTime("");
