@@ -8,9 +8,10 @@ function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
-  async function fetchReservations() {
-    setIsLoading(true);
-    setErrorMessage("");
+   useEffect(() => {
+
+    async function fetchReservations() {
+  
     const token = localStorage.getItem("authToken");
 
     try {
@@ -24,9 +25,11 @@ function DashboardPage() {
       setIsLoading(false);
     }
   }
-   useEffect(() => {
+
   fetchReservations();
+
 }, [date]);
+
   return (
   <main className="dashboard-page">
 
@@ -40,10 +43,12 @@ function DashboardPage() {
           type="date"
           value={date}
           onChange={(e) => {
-            if (e.target.value) {
-              setDate(e.target.value);
-            }
-          }}
+  if (e.target.value && e.target.value !== date) {
+    setIsLoading(true);
+    setErrorMessage("");
+    setDate(e.target.value);
+  }
+}}
           required
         />
       </div>

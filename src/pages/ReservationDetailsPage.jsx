@@ -19,8 +19,6 @@ function ReservationDetailsPage() {
   const isStaff = user?.role === "staff";
 
   async function fetchReservation() {
-    setIsLoading(true);
-    setErrorMessage("");
     const token = localStorage.getItem("authToken");
     try {
       const response = await getReservation(id, token);
@@ -34,7 +32,10 @@ function ReservationDetailsPage() {
     }
   }
   useEffect(() => {
+  // Fetch reservation details when the ID changes.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchReservation();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   async function handleCancelReservation() {
@@ -49,6 +50,7 @@ function ReservationDetailsPage() {
     };
     try {
       await updateReservation(id, requestBody, token);
+      setIsLoading(true);
       await fetchReservation();
     } catch (error) {
       setErrorMessage(

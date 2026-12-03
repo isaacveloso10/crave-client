@@ -20,10 +20,10 @@ function EditReservationPage() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+useEffect(() => {
   async function fetchReservation() {
-    setIsLoading(true);
-    setErrorMessage("");
     const token = localStorage.getItem("authToken");
+
     try {
       const response = await getReservation(id, token);
       setReservation(response.data);
@@ -31,6 +31,7 @@ function EditReservationPage() {
       setTime(response.data.time);
       setGuests(response.data.guests);
     } catch (error) {
+      setReservation(null);
       setErrorMessage(
         error.response?.data?.message || "Failed to fetch reservation",
       );
@@ -38,9 +39,9 @@ function EditReservationPage() {
       setIsLoading(false);
     }
   }
-  useEffect(() => {
-    fetchReservation();
-  }, [id]);
+
+  fetchReservation();
+}, [id]);
 
   async function handleCheckAvailability(e) {
     e.preventDefault();

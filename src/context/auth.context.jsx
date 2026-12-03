@@ -27,7 +27,7 @@ async function authenticateUser() {
        setUser(response.data);
        setIsLoading(false);
        return response.data;
-    } catch (error) {
+    } catch {
         localStorage.removeItem("authToken")
         setIsLoggedIn(false);
         setUser(null);
@@ -44,6 +44,8 @@ function logOutUser() {
 }
 
 useEffect(() => {
+    // Restore authentication from the stored token on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     authenticateUser()
 }, []);
 
@@ -53,4 +55,6 @@ useEffect(() => {
     </AuthContext.Provider>
   )
 }
+
+// eslint-disable-next-line react-refresh/only-export-components
 export { AuthContext, AuthProviderWrapper };

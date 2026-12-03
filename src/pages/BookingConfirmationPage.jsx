@@ -8,7 +8,9 @@ function BookingConfirmationPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const { id } = useParams();
 
-  async function fetchReservation() {
+  useEffect(() => {
+
+      async function fetchReservation() {
     const token = localStorage.getItem("authToken");
     try {
       const response = await getReservation(id, token);
@@ -21,8 +23,8 @@ function BookingConfirmationPage() {
       setIsLoading(false);
     }
   }
-  useEffect(() => {
     fetchReservation();
+    
   }, [id]);
 
 if (isLoading) {

@@ -13,16 +13,17 @@ function EditTablePage() {
   const { id } = useParams();
   const [isLoading, setIsLoading] = useState(true);
 
+ useEffect(() => {
   async function fetchTable() {
-    setIsLoading(true);
-    setErrorMessage("");
     const token = localStorage.getItem("authToken");
+
     try {
       const response = await getTable(id, token);
       setNumber(response.data.number);
       setCapacity(response.data.capacity);
       setActive(response.data.active);
     } catch (error) {
+      setNumber("");
       setErrorMessage(
         error.response?.data?.message || "Failed to fetch table",
       );
@@ -30,10 +31,9 @@ function EditTablePage() {
       setIsLoading(false);
     }
   }
-  useEffect(() => {
-    fetchTable();
-  }, [id]);
 
+  fetchTable();
+}, [id]);
 
   async function handleSubmit(e) {
     e.preventDefault();

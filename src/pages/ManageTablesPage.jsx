@@ -9,8 +9,6 @@ function ManageTablesPage() {
   const [deletingId, setDeletingId] = useState(null);
 
   async function fetchTables() {
-    setIsLoading(true);
-    setErrorMessage("");
     const token = localStorage.getItem("authToken");
     try {
       const tables = await getTables(token);
@@ -24,6 +22,8 @@ function ManageTablesPage() {
     }
   }
   useEffect(() => {
+  // Fetch tables on initial page load.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchTables();
   }, []);
 
@@ -37,6 +37,7 @@ function ManageTablesPage() {
 
     try {
       await deleteTable(id, token);
+      setIsLoading(true);
       await fetchTables();
     } catch (error) {
       setErrorMessage(
